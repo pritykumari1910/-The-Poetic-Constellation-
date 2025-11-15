@@ -1,0 +1,494 @@
+/* ===============================
+    Global Styles
+=============================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:wght@600&family=Noto+Serif:wght@400&family=Noto+Serif+Devanagari:wght@400&display=swap');
+
+
+
+/* --- Hindi Font Fix --- */
+/* Target the content specifically when it has the Hindi data attribute */
+
+/* Also ensure your main content font supports Devanagari */
+/* If you use a custom Google font, make sure it includes the Devanagari subset. */
+/* Example: 
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap');
+*/
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap');
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at center, #f8f1ff 0%, #e6dbf5 50%, #d0c1f2 100%);
+    color: #222;
+    min-height: 100vh;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: #3b0066;
+}
+
+/* Fallback/Specific Font Handling */
+pre.content[data-language="Hindi"] {
+    font-family: 'Noto Serif Devanagari', 'Noto Serif', serif;
+}
+
+/* ===============================
+    Layout and Structure
+=============================== */
+.App {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 1rem;
+}
+
+.separator-line {
+    width: 80%;
+    max-width: 600px;
+    height: 1px;
+    background: #b39ddb;
+    margin: 3rem auto;
+}
+
+/* ===============================
+    Header and Content
+=============================== */
+.content {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.content h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(to right, #6a0dad, #9b30ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.content p {
+    font-size: 1rem;
+    color: #4a0072;
+}
+
+h2 {
+    color: #4a0072;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* ===============================
+    Forms and Inputs
+=============================== */
+.submission-form,
+.edit-form {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(120, 60, 180, 0.2);
+    padding: 2rem;
+    width: 100%;
+    max-width: 600px;
+    margin: 1rem auto;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.input-group {
+    position: relative;
+    flex: 1 1 45%; 
+    margin-bottom: 0; 
+}
+
+.input-group.full-width {
+    flex: 1 1 100%;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 2px solid #c7aef7;
+    border-radius: 10px;
+    outline: none;
+    background: transparent;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.input-group textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus {
+    border-color: #7c4dff;
+    box-shadow: 0 0 10px rgba(124, 77, 255, 0.3);
+}
+
+.input-group label {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #777;
+    background: #fff;
+    padding: 0 5px;
+    pointer-events: none;
+    transition: 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: calc(100% - 30px);
+}
+
+.input-group textarea + label {
+    top: 15px;
+    transform: translateY(0);
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group textarea:focus + label,
+.input-group textarea:not(:placeholder-shown) + label,
+.input-group select:focus + label,
+.input-group select:valid + label {
+    top: -8px;
+    font-size: 0.8rem;
+    color: #6a0dad;
+}
+
+.language-selector-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.language-selector-container p {
+    color: #4a0072;
+    font-weight: 600;
+    margin: 0;
+}
+
+.language-selector-container .input-group {
+    flex: 0 1 auto;
+    min-width: 150px;
+}
+
+/* ===============================
+    Buttons and Messages
+=============================== */
+button {
+    cursor: pointer;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6a0dad, #b347ff);
+    color: white;
+    font-weight: 600;
+    transition: 0.3s;
+    font-size: 1rem;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #8a2be2, #d186ff);
+    box-shadow: 0 4px 10px rgba(106, 13, 173, 0.3);
+}
+
+.submission-form button, .edit-form button {
+    flex: 1 1 auto;
+    max-width: 250px;
+    margin-top: 1rem;
+}
+
+.cancel-button {
+    background: #ccc;
+    color: #333;
+}
+
+.cancel-button:hover {
+    background: #bdbdbd;
+    box-shadow: none;
+    transform: translateY(0);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 0.8rem;
+}
+
+.action-buttons button {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    flex: 1 1 auto;
+    max-width: 100px;
+    margin: 0;
+}
+
+.edit-button {
+    background: #ffd740;
+    color: #222;
+}
+
+.edit-button:hover {
+    background: #ffeb3b;
+}
+
+.delete-button {
+    background: #ff5252;
+}
+
+.delete-button:hover {
+    background: #ff1744;
+}
+
+.success-message, .error-message {
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 1rem auto;
+    max-width: 600px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.success-message {
+    color: #1b5e20;
+    background: #c8e6c9;
+}
+
+.error-message {
+    color: #b71c1c;
+    background: #ffcdd2;
+}
+
+/* ===============================
+    Poem Cards
+=============================== */
+.poetry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+.poem-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 15px rgba(120, 60, 180, 0.2);
+    padding: 1.5rem;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+.poem-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(120, 60, 180, 0.3);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.8rem;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    max-width: 70%;
+}
+
+.card-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.type-tag, .lang-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 8px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.type-tag.poetry {
+    background: #6a0dad;
+}
+
+.type-tag.shayari {
+    background: #8e24aa;
+}
+
+.lang-tag.lang-english {
+    background: #3b82f6;
+}
+
+.lang-tag.lang-hindi {
+    background: #e53935;
+}
+
+pre.content {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 0;
+    margin-top: 1rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #333;
+    border-left: 3px solid #b39ddb;
+    padding-left: 10px;
+    overflow: auto; 
+}
+
+.poem-card footer {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.poem-card footer p {
+    font-size: 0.85rem;
+    color: #555;
+    margin: 0;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #555;
+    padding: 2rem 0;
+    background: #fff;
+    border-radius: 10px;
+}
+
+/* ===============================
+    Filters and Footer
+=============================== */
+.display-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+.filter-tabs button {
+    background: #f0e6ff;
+    color: #4a0072;
+    transform: none;
+    box-shadow: none;
+    padding: 8px 15px;
+    font-size: 1rem;
+}
+
+.filter-tabs button:hover {
+    background: #e1ceff;
+    transform: none;
+}
+
+.filter-tabs .active {
+    background: linear-gradient(135deg, #6a0dad, #b347ff);
+    color: #fff;
+}
+
+.filter-tabs .active:hover {
+    background: linear-gradient(135deg, #8a2be2, #d186ff);
+}
+
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid #ccc;
+    background: #f8f1ff;
+    color: #4a0072;
+    font-size: 0.9rem;
+    margin-top: 3rem;
+}
+
+/* ===============================
+    Falling Leaves Animation
+=============================== */
+.leaf-fall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.leaf-fall .leaf {
+  position: absolute;
+  top: -10vh;
+  font-size: var(--leaf-size, 1.2rem);
+  opacity: 0.85;
+  user-select: none;
+  transform-origin: center center;
+  animation: leaf-fall var(--fall-duration, 10s) linear infinite;
+  left: var(--leaf-left, 0%);
+  animation-delay: var(--fall-delay, 0s);
+}
+
+/* Keyframes for natural fall with sway and rotation */
+@keyframes leaf-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate3d(0, 1, 0, 0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(30vh) translateX(15px) rotate3d(0.2, 1, 0, 90deg);
+  }
+  50% {
+    transform: translateY(50vh) translateX(-10px) rotate3d(0.3, 1, 0, 180deg);
+  }
+  70% {
+    transform: translateY(70vh) translateX(20px) rotate3d(0.2, 1, 0, 270deg);
+  }
+  100% {
+    transform: translateY(110vh) translateX(0) rotate3d(0.1, 1, 0, 360deg);
+    opacity: 0;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .leaf-fall .leaf {
+    animation: none;
+    opacity: 0;
+  }
+}
